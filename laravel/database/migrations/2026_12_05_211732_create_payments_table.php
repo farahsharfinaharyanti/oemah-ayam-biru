@@ -6,21 +6,31 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+public function up(): void
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')
+                  ->unique()
+                  ->constrained('orders')
+                  ->cascadeOnDelete();
+
+            $table->string('payment_method')->default('qris');
+            $table->decimal('amount', 10, 2);
+            $table->string('proof_image')->nullable();
+            $table->string('status')->default('pending');
+
+            $table->foreignId('verified_by')
+                  ->nullable()
+                  ->constrained('users')
+                  ->nullOnDelete();
+
+            $table->timestamp('verified_at')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+ public function down(): void
     {
         Schema::dropIfExists('payments');
     }
