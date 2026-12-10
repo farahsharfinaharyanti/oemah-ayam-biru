@@ -1,0 +1,41 @@
+/* =====================================================
+   beranda.css  —  hanya untuk index.html (Beranda)
+   Urutan link di <head>:  base.css  ->  beranda.css
+   ===================================================== */
+.hero{margin-top:24px;background:var(--navy-dark);border-radius:var(--radius-lg);color:#fff;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;padding:48px}
+.hero__badge{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:600;
+  color:var(--yellow);letter-spacing:.4px;margin-bottom:16px}
+.hero__badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.hero__title{font-size:44px;line-height:1.1;font-weight:800;letter-spacing:-.5px}
+.hero__title span{color:var(--yellow)}
+.hero__text{margin-top:16px;max-width:420px;color:#C9D3EA;font-size:13px;line-height:1.7}
+.hero__actions{display:flex;gap:12px;margin-top:24px}
+.hero__visual{background:var(--cream);border-radius:var(--radius);min-height:240px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:14px;padding:24px;position:relative}
+.hero__visual img{max-height:120px}
+.hero__label{background:var(--navy);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;
+  padding:8px 56px;border-radius:6px}
+.hero__caption{font-size:9px;letter-spacing:.6px;color:#9A8A62}
+.hero__rating{position:absolute;left:0;bottom:-34px;display:flex;align-items:center;gap:8px;font-size:12px;color:#C9D3EA}
+.hero__rating b{color:#fff;font-size:18px}
+.hero__rating .star{color:var(--yellow)}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-24px 24px 0;position:relative;z-index:2}
+.feature{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.feature__icon{flex:none;width:32px;height:32px;border-radius:8px;background:var(--surface);display:grid;place-items:center;color:var(--navy)}
+.feature__title{font-size:13px;font-weight:600}
+.feature__text{font-size:11px;color:var(--muted);margin-top:2px}
+
+.section{padding:56px 0 0}
+.section__head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.section__title{font-size:22px;font-weight:700}
+.section__sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+@media (max-width:992px){
+  .hero{grid-template-columns:1fr;padding:32px 24px}
+  .hero__title{font-size:34px}
+  .hero__rating{position:static;margin-top:8px}
+  .features{grid-template-columns:1fr;margin:16px 0 0}
+}

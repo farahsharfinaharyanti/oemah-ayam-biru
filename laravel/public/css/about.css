@@ -1,0 +1,26 @@
+/* =====================================================
+   tentang-kami.css  —  hanya untuk tentang-kami.html
+   Urutan link di <head>:  base.css  ->  tentang-kami.css
+   ===================================================== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.about__visual{background:var(--cream);border-radius:var(--radius-lg);min-height:380px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;padding:32px}
+.about__visual img{max-height:110px}
+.about__label{background:var(--navy);color:#fff;font-size:10px;font-weight:700;letter-spacing:.8px;padding:9px 52px;border-radius:6px}
+.about__caption{font-size:9px;letter-spacing:.6px;color:#9A8A62}
+.about__body{padding:8px 4px}
+.about__title{font-size:22px;font-weight:700}
+.about__tagline{margin-top:4px;font-size:12px;font-weight:600;color:var(--green)}
+.about__body p{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.75}
+
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.value{background:var(--surface-2);border-radius:var(--radius);padding:18px}
+.value__icon{width:28px;height:28px;border-radius:8px;background:#fff;display:grid;place-items:center;color:var(--green);margin-bottom:12px}
+.value__title{font-size:13px;font-weight:700}
+.value__text{margin-top:4px;font-size:11px;color:var(--muted);line-height:1.6}
+
+.quote{margin-top:24px;background:var(--navy);color:#fff;border-radius:var(--radius);padding:36px 32px}
+.quote__text{font-size:18px;font-weight:600;line-height:1.4;max-width:640px}
+.quote__by{margin-top:8px;font-size:11px;color:#AFC0E0}
+
+@media (max-width:992px){.about,.values{grid-template-columns:1fr}.about__visual{min-height:260px}}
