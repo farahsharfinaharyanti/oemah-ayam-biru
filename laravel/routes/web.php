@@ -1,35 +1,56 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ProductCatalogController;
-use App\Http\Controllers\StockController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UserController;
 
-// Homepage
+// ========================================
+// HALAMAN UTAMA
+// ========================================
+
 Route::get('/', function () {
-    return view('home');
+    return view('welcome');
 })->name('home');
 
-// CRUD Produk
-Route::resource('products', ProductController::class);
 
-// Katalog Produk
-Route::get('/katalog', [ProductCatalogController::class, 'index'])
-    ->name('catalog.index');
+// ========================================
+// LOGIN DAN REGISTER
+// ========================================
 
-// About Us
-Route::get('/about', function () {
-    return view('about');
-})->name('about');
+Route::middleware('guest')->group(function () {
 
-// Contact
-Route::get('/contact', function () {
-    return view('contact');
-})->name('contact');
+    // Register
+    Route::get('/register', [AuthController::class, 'showRegister'])
+        ->name('register');
 
-// CRUD Stok
-Route::resource('stocks', StockController::class);
+    Route::post('/register', [AuthController::class, 'register'])
+        ->name('register.store');
 
-// API Stok
-Route::get('/api/stocks', [StockController::class, 'apiIndex']);
-Route::get('/api/stocks/{id}', [StockController::class, 'apiShow']);
+    // Login
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.store');
+
+});
+
+
+// ========================================
+// LOGOUT
+// ========================================
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+
+// ========================================
+// CRUD PENGGUNA (KHUSUS ADMIN)
+// ========================================
+
+Route::middleware(['auth', 'admin'])->group(function () {
+
+    Route::resource('users', UserController::class);
+
+});
