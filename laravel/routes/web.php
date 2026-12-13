@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\StockController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderApiController;
 
 // Homepage
 Route::get('/', function () {
@@ -33,3 +35,10 @@ Route::resource('stocks', StockController::class);
 // API Stok
 Route::get('/api/stocks', [StockController::class, 'apiIndex']);
 Route::get('/api/stocks/{id}', [StockController::class, 'apiShow']);
+
+// CRUD Pesanan
+Route::resource('orders', OrderController::class);
+
+// API Pesanan
+Route::get('/api/orders', [OrderApiController::class, 'index']);
+Route::get('/api/orders/{id}', [OrderApiController::class, 'show']);
