@@ -1,7 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProductApiController;
+use App\Http\Controllers\UserApiController;
 
-Route::get('/products', [ProductApiController::class, 'index']);
-Route::get('/products/{id}', [ProductApiController::class, 'show']);
+// ========================================
+// API CRUD PENGGUNA
+// ========================================
+
+Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+
+    // GET semua pengguna
+    Route::get('/users', [UserApiController::class, 'index']);
+
+    // GET pengguna berdasarkan ID
+    Route::get('/users/{id}', [UserApiController::class, 'show']);
+
+});
