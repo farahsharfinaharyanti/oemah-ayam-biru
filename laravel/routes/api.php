@@ -1,18 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductApiController;
+use App\Http\Controllers\StockController;
+use App\Http\Controllers\OrderApiController;
 use App\Http\Controllers\UserApiController;
 
-// ========================================
-// API CRUD PENGGUNA
-// ========================================
+// API PRODUK (GET)
+Route::get('/products', [ProductApiController::class, 'index']);
+Route::get('/products/{id}', [ProductApiController::class, 'show']);
 
-Route::middleware(['auth:sanctum', 'admin'])->group(function () {
+// API STOK (GET)
+Route::get('/stocks', [StockController::class, 'apiIndex']);
+Route::get('/stocks/{id}', [StockController::class, 'apiShow']);
 
-    // GET semua pengguna
-    Route::get('/users', [UserApiController::class, 'index']);
+// API PESANAN (khusus pengguna login)
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/orders', [OrderApiController::class, 'index']);
+    Route::get('/orders/{id}', [OrderApiController::class, 'show']);
 
-    // GET pengguna berdasarkan ID
-    Route::get('/users/{id}', [UserApiController::class, 'show']);
-
+    // API PENGGUNA (khusus Admin)
+    Route::middleware('admin')->group(function () {
+        Route::get('/users', [UserApiController::class, 'index']);
+        Route::get('/users/{id}', [UserApiController::class, 'show']);
+    });
 });

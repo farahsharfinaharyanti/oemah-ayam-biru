@@ -8,8 +8,9 @@ use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\OrderApiController;
 
+
+// Beranda
 Route::get('/', function () {
     return view('home');
 })->name('home');
@@ -50,19 +51,13 @@ Route::get('/contact', function () {
 Route::post('/contact', [ContactMessageController::class, 'store'])
     ->name('contact.store');
 
-// Stok
+// CRUD Stok
 Route::resource('stocks', StockController::class);
 
-Route::get('/api/stocks', [StockController::class, 'apiIndex']);
-Route::get('/api/stocks/{id}', [StockController::class, 'apiShow']);
-
-// Pesanan
+// CRUD Pesanan
 Route::resource('orders', OrderController::class);
 
-Route::get('/api/orders', [OrderApiController::class, 'index']);
-Route::get('/api/orders/{id}', [OrderApiController::class, 'show']);
-
-// Pengguna khusus Admin
+// CRUD Pengguna khusus Admin
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class);
 });
