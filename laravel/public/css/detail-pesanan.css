@@ -1,0 +1,217 @@
+/* ===== DETAIL PESANAN PELANGGAN ===== */
+
+.detail-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 45px 32px 70px;
+    box-sizing: border-box;
+}
+
+.detail-page > h1 {
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 800;
+    margin: 18px 0 25px;
+}
+
+.detail-page > a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.detail-page > a:hover {
+    color: var(--navy);
+}
+
+/* KARTU */
+.detail-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.detail-card h2 {
+    color: var(--navy);
+    font-size: 18px;
+    margin: 0 0 18px;
+}
+
+/* INFORMASI PESANAN */
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row > span:first-child {
+    color: var(--muted);
+    flex: 0 0 38%;
+}
+
+.detail-row strong {
+    color: var(--text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+.status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: #FFF4D6;
+    color: #946200;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* PRODUK */
+.product-row {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.product-row:last-child {
+    border-bottom: none;
+}
+
+.product-row h3,
+.product-row > strong {
+    color: var(--navy);
+    font-size: 15px;
+}
+
+.product-row p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.total h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin: 0;
+}
+
+/* BUKTI PEMBAYARAN */
+.detail-card img {
+    display: block;
+    max-width: 250px;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+/* NOTIFIKASI */
+.review-message {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.review-success {
+    color: #15803D;
+    background: #E9F7EE;
+}
+
+.review-error {
+    color: #DC2626;
+    background: #FDECEC;
+}
+
+/* FORM ULASAN */
+.review-form {
+    margin-top: 15px;
+}
+
+.review-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+}
+
+.review-form select,
+.review-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+.review-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.review-form button {
+    margin-top: 15px;
+}
+
+.reviewed {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 12px;
+    background: var(--green-bg);
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .detail-page {
+        padding: 30px 20px 55px;
+    }
+
+    .detail-page > h1 {
+        font-size: 23px;
+    }
+
+    .detail-card {
+        padding: 18px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row > span:first-child {
+        flex-basis: auto;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .total h2 {
+        font-size: 17px;
+    }
+}

@@ -2,39 +2,89 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Oemah Ayam Biru</title>
+
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
 </head>
-<body>
-    <h2>Login Pengguna</h2>
+<body class="auth-page">
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+    <main class="auth">
+        <div class="auth-header">
+            <a href="/" class="brand">
+                <img src="{{ asset('images/logo-oemah.png') }}"
+                     alt="Logo Oemah Ayam Biru"
+                     class="brand__logo">
+                <span>
+                    <span class="brand__name">Oemah Ayam Biru</span>
+                    <span class="brand__tag">Telur Ayam Kampung Omega</span>
+                </span>
+            </a>
+        </div>
 
-    <form action="{{ route('login.store') }}" method="POST">
-        @csrf
+        <section class="auth-hero">
+            <h1 class="auth-title">Selamat Datang!</h1>
+            <p>Silakan login untuk melanjutkan belanja telur ayam kampung omega.</p>
+        </section>
 
-        <label>Email</label>
-        <input type="email" name="email"
-               value="{{ old('email') }}" required>
+        <form action="{{ route('login.store') }}" method="POST">
+            @csrf
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+            @if ($errors->any())
+                <div class="alert">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-        <label>
-            <input type="checkbox" name="remember">
-            Ingat saya
-        </label>
+            <div class="field">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="input"
+                    value="{{ old('email') }}"
+                    placeholder="Masukkan email"
+                    required
+                >
+            </div>
 
-        <button type="submit">Login</button>
-    </form>
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    class="input"
+                    placeholder="Masukkan password"
+                    required
+                >
+            </div>
 
-    <p>Belum punya akun?
-        <a href="{{ route('register') }}">Daftar</a>
-    </p>
+            <div class="auth-row">
+                <label>
+                    <input type="checkbox" name="remember">
+                    Ingat saya
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary">
+                Login
+            </button>
+        </form>
+
+        <p class="auth-foot">
+            Belum punya akun?
+            <a href="{{ route('register') }}" class="auth-link">Daftar sekarang</a>
+        </p>
+
+        <p class="auth-terms">
+            <a href="/">Kembali ke Beranda</a>
+        </p>
+    </main>
+
 </body>
 </html>

@@ -3,69 +3,128 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Data Pengguna</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pengguna - Oemah Ayam Biru</title>
+
+    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pengguna-admin.css') }}">
 </head>
 <body>
 
-    <h2>Data Pengguna</h2>
+<div class="admin">
+    <aside class="admin-sidebar">
+        <div class="brand">
+            <span class="brand__name">Oemah Ayam Biru</span>
+            <span class="brand__tag">Admin Panel</span>
+        </div>
 
-    @if (session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+        <nav class="admin-menu">
+            <a href="{{ route('products.index') }}">Produk</a>
+            <a href="{{ route('orders.index') }}">Pesanan</a>
+            <a href="{{ route('stocks.index') }}">Stok</a>
+            <a href="{{ route('users.index') }}" class="active">Pengguna</a>
+        </nav>
+    </aside>
 
-    @if ($errors->any())
-        <p>{{ $errors->first() }}</p>
-    @endif
+    <main class="admin-main">
+        <header class="admin-topbar">
+            <strong>Manajemen Pengguna</strong>
+            <span>Oemah Ayam Biru</span>
+        </header>
 
-    <a href="{{ route('users.create') }}">
-        Tambah Pengguna
-    </a>
+        <div class="admin-content">
+            <div class="admin-head">
+                <div>
+                    <h1>Data Pengguna</h1>
+                    <p>Kelola data admin dan pelanggan.</p>
+                </div>
 
-    <br><br>
+                <a href="{{ route('users.create') }}" class="btn btn--primary">
+                    + Tambah Pengguna
+                </a>
+            </div>
 
-    <table border="1" cellpadding="10">
-        <tr>
-            <th>ID</th>
-            <th>Nama</th>
-            <th>Email</th>
-            <th>Telepon</th>
-            <th>Role</th>
-            <th>Aksi</th>
-        </tr>
+            @if (session('success'))
+                <div class="user-alert user-alert--success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-        @foreach ($users as $user)
-            <tr>
-                <td>{{ $user->id }}</td>
-                <td>{{ $user->name }}</td>
-                <td>{{ $user->email }}</td>
-                <td>{{ $user->phone }}</td>
-                <td>{{ $user->role }}</td>
+            @if ($errors->any())
+                <div class="user-alert user-alert--error">
+                    {{ $errors->first() }}
+                </div>
+            @endif
 
-                <td>
-                    <a href="{{ route('users.show', $user->id) }}">
-                        Detail
-                    </a>
+            <section class="panel">
+                <div class="panel__title">Daftar Pengguna</div>
 
-                    <a href="{{ route('users.edit', $user->id) }}">
-                        Edit
-                    </a>
+                <div class="table-wrap">
+                    <table class="table user-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Telepon</th>
+                                <th>Role</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
 
-                    <form action="{{ route('users.destroy', $user->id) }}"
-                          method="POST">
-                        @csrf
-                        @method('DELETE')
+                        <tbody>
+                            @forelse ($users as $user)
+                                <tr>
+                                    <td>{{ $user->id }}</td>
+                                    <td class="user-name">{{ $user->name }}</td>
+                                    <td>{{ $user->email }}</td>
+                                    <td>{{ $user->phone ?? '-' }}</td>
+                                    <td>
+                                        <span class="user-role">
+                                            {{ ucfirst($user->role) }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="table__actions">
+                                            <a href="{{ route('users.show', $user->id) }}"
+                                               class="action-btn">Detail</a>
 
-                        <button type="submit"
-                            onclick="return confirm('Yakin ingin menghapus?')">
-                            Hapus
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        @endforeach
-    </table>
+                                            <a href="{{ route('users.edit', $user->id) }}"
+                                               class="action-btn">Edit</a>
 
-    {{ $users->links() }}
+                                            <form action="{{ route('users.destroy', $user->id) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <button type="submit"
+                                                        class="action-btn action-btn--danger">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="user-empty">
+                                        Belum ada data pengguna.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="user-pagination">
+                    {{ $users->links() }}
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
 
 </body>
 </html>

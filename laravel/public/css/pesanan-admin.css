@@ -1,0 +1,220 @@
+/* HALAMAN ADMIN PESANAN */
+
+.order-table {
+    min-width: 750px;
+}
+
+.order-table th {
+    padding: 14px 12px;
+}
+
+.order-table td {
+    padding: 16px 12px;
+}
+
+.order-code {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.order-total {
+    font-weight: 600;
+}
+
+.order-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.order-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.order-alert--success {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.order-alert--error {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.order-table .table__actions {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.order-table .table__actions form {
+    margin: 0;
+}
+
+.order-table .action-btn {
+    padding: 0 9px;
+    width: auto;
+    min-height: 32px;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.order-empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px !important;
+}
+/* FORM TAMBAH DAN EDIT PESANAN */
+
+.order-form-panel {
+    max-width: 950px;
+}
+
+.order-form {
+    padding: 24px;
+}
+
+.order-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.order-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.order-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.order-field input,
+.order-field select,
+.order-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.order-field input:focus,
+.order-field select:focus,
+.order-field textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(18, 59, 115, 0.1);
+}
+
+.order-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.order-field--full {
+    grid-column: 1 / -1;
+}
+
+.order-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 650px) {
+    .order-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-field--full {
+        grid-column: auto;
+    }
+
+    .order-form-actions {
+        flex-direction: column-reverse;
+    }
+}
+/* DETAIL PESANAN */
+
+.order-detail-panel {
+    margin-bottom: 22px;
+}
+
+.order-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 24px;
+}
+
+.order-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.order-detail-item > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.order-detail-item > strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.order-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    margin-top: 8px;
+    border-top: 1px solid var(--border);
+}
+
+.order-grand-total span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.order-grand-total strong {
+    color: var(--navy);
+    font-size: 20px;
+}
+
+.order-detail-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+    .order-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-grand-total {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+}
