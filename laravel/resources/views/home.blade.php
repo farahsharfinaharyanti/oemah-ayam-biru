@@ -14,8 +14,8 @@
         <div class="container navbar__inner">
             <a href="/" class="brand">
                 <img src="{{ asset('images/logo-oemah.png') }}"
-                alt="Logo Oemah Ayam Biru"
-                class="brand__logo">
+                     alt="Logo Oemah Ayam Biru"
+                     class="brand__logo">
                 <span>
                     <span class="brand__name">Oemah Ayam Biru</span>
                     <span class="brand__tag">Telur Ayam Kampung Omega</span>
@@ -27,6 +27,16 @@
                 <a href="{{ route('catalog.index') }}">Produk</a>
                 <a href="{{ route('about') }}">Tentang Kami</a>
                 <a href="{{ route('contact') }}">Kontak</a>
+
+                @auth
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">Login</a>
+                    <a href="{{ route('register') }}">Daftar</a>
+                @endauth
             </nav>
         </div>
     </header>
