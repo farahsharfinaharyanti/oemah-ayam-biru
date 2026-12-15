@@ -29,17 +29,15 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Produk
-Route::resource('products', ProductController::class);
+// Katalog dan detail produk (publik)
+Route::get('/katalog', [ProductCatalogController::class, 'index'])
+    ->name('catalog.index');
 
 Route::get('/produk/{product}', function (\App\Models\Product $product) {
     return view('products.customer-show', compact('product'));
 })->name('products.customer.show');
 
-Route::get('/katalog', [ProductCatalogController::class, 'index'])
-    ->name('catalog.index');
-
-// Tentang Kami dan Kontak
+// Halaman informasi
 Route::get('/about', function () {
     return view('about');
 })->name('about');
@@ -51,13 +49,10 @@ Route::get('/contact', function () {
 Route::post('/contact', [ContactMessageController::class, 'store'])
     ->name('contact.store');
 
-// CRUD Stok
-Route::resource('stocks', StockController::class);
-
-// CRUD Pesanan
-Route::resource('orders', OrderController::class);
-
-// CRUD Pengguna khusus Admin
+// Semua CRUD admin
 Route::middleware(['auth', 'admin'])->group(function () {
+    Route::resource('products', ProductController::class);
+    Route::resource('stocks', StockController::class);
+    Route::resource('orders', OrderController::class);
     Route::resource('users', UserController::class);
 });
