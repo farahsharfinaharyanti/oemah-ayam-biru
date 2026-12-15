@@ -8,7 +8,10 @@ use App\Http\Controllers\ProductCatalogController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\StockController;
 use App\Http\Controllers\OrderController;
-
+use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\CustomerOrderController;
+use App\Http\Controllers\ReviewController;
 
 // Beranda
 Route::get('/', function () {
@@ -34,7 +37,18 @@ Route::get('/katalog', [ProductCatalogController::class, 'index'])
     ->name('catalog.index');
 
 Route::get('/produk/{product}', function (\App\Models\Product $product) {
-    return view('products.customer-show', compact('product'));
+    $reviews = $product->reviews()
+        ->with('user')
+        ->latest()
+        ->get();
+
+    $averageRating = $reviews->avg('rating') ?? 0;
+
+    return view('products.customer-show', compact(
+        'product',
+        'reviews',
+        'averageRating'
+    ));
 })->name('products.customer.show');
 
 // Halaman informasi
@@ -48,6 +62,45 @@ Route::get('/contact', function () {
 
 Route::post('/contact', [ContactMessageController::class, 'store'])
     ->name('contact.store');
+
+
+// Keranjang, Checkout, dan Pesanan Pelanggan
+Route::middleware('auth')->group(function () {
+
+    // Keranjang Belanja
+    Route::get('/keranjang', [CartController::class, 'index'])
+        ->name('cart.index');
+
+    Route::post('/keranjang/{product}', [CartController::class, 'store'])
+        ->name('cart.store');
+
+    Route::patch('/keranjang/{id}', [CartController::class, 'update'])
+        ->name('cart.update');
+
+    Route::delete('/keranjang/{id}', [CartController::class, 'destroy'])
+        ->name('cart.destroy');
+
+    // Checkout
+    Route::get('/checkout', [CheckoutController::class, 'index'])
+        ->name('checkout.index');
+
+    Route::post('/checkout', [CheckoutController::class, 'store'])
+        ->name('checkout.store');
+
+    Route::get('/checkout/sukses/{order}', [CheckoutController::class, 'success'])
+        ->name('checkout.success');
+
+    // Riwayat Pesanan Pelanggan
+    Route::get('/pesanan', [CustomerOrderController::class, 'index'])
+        ->name('customer.orders.index');
+
+    Route::get('/pesanan/{order}', [CustomerOrderController::class, 'show'])
+        ->name('customer.orders.show');
+        // Ulasan Produk
+    Route::post('/pesanan/{order}/ulasan', [ReviewController::class, 'store'])
+        ->name('reviews.store');
+});
+
 
 // Semua CRUD admin
 Route::middleware(['auth', 'admin'])->group(function () {

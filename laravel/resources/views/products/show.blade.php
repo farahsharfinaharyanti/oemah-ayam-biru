@@ -7,17 +7,62 @@
 
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+
+    <style>
+        .review-section {
+            margin-top: 25px;
+        }
+
+        .review-summary {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f8f3;
+            border-radius: 8px;
+        }
+
+        .review-rating {
+            color: #e5a000;
+            font-size: 20px;
+        }
+
+        .review-card {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+        }
+
+        .review-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .review-comment {
+            margin-top: 8px;
+        }
+
+        .empty-review {
+            color: #777;
+            padding: 15px 0;
+        }
+    </style>
 </head>
 <body>
 
 <div class="admin">
 
-    <!-- SIDEBAR -->
     <aside class="admin-sidebar">
         <div class="brand">
             <img src="{{ asset('images/logo-oemah.png') }}"
-            alt="Logo Oemah Ayam Biru"
-            class="brand__logo">
+                 alt="Logo Oemah Ayam Biru"
+                 class="brand__logo">
             <div>
                 <div class="brand__name">Oemah Ayam Biru</div>
                 <div class="brand__tag">Admin Panel</div>
@@ -31,7 +76,6 @@
         </nav>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="admin-main">
 
         <header class="admin-topbar">
@@ -57,7 +101,6 @@
 
             <div class="admin-detail">
 
-                <!-- FOTO PRODUK -->
                 <div class="panel">
                     <h3 class="panel__title">Foto Produk</h3>
 
@@ -71,7 +114,6 @@
                     </div>
                 </div>
 
-                <!-- INFORMASI PRODUK -->
                 <div class="panel">
                     <h3 class="panel__title">Informasi Produk</h3>
 
@@ -113,6 +155,49 @@
                     </dl>
                 </div>
 
+            </div>
+
+            <!-- ULASAN PRODUK -->
+            <div class="panel review-section">
+                <h3 class="panel__title">Ulasan Pelanggan</h3>
+
+                <div class="review-summary">
+                    <div class="review-rating">
+                        ★ {{ number_format($averageRating, 1) }} / 5
+                    </div>
+
+                    <p>
+                        Berdasarkan {{ $reviews->count() }} ulasan pelanggan.
+                    </p>
+                </div>
+
+                @forelse ($reviews as $review)
+                    <div class="review-card">
+
+                        <div class="review-name">
+                            {{ $review->user->name ?? 'Pelanggan' }}
+                        </div>
+
+                        <div class="review-rating">
+                            @for ($i = 1; $i <= 5; $i++)
+                                {{ $i <= $review->rating ? '★' : '☆' }}
+                            @endfor
+                        </div>
+
+                        <div class="review-comment">
+                            {{ $review->comment ?? 'Tidak ada komentar.' }}
+                        </div>
+
+                        <div class="review-date">
+                            {{ $review->created_at->format('d-m-Y') }}
+                        </div>
+
+                    </div>
+                @empty
+                    <p class="empty-review">
+                        Belum ada ulasan untuk produk ini.
+                    </p>
+                @endforelse
             </div>
 
             <div class="form-actions">

@@ -50,10 +50,21 @@ class ProductController extends Controller
     }
 
     // Menampilkan detail produk
-    public function show(Product $product)
-    {
-        return view('products.show', compact('product'));
-    }
+   public function show(Product $product)
+{
+    $reviews = $product->reviews()
+        ->with('user')
+        ->latest()
+        ->get();
+
+    $averageRating = $reviews->avg('rating') ?? 0;
+
+    return view('products.show', compact(
+        'product',
+        'reviews',
+        'averageRating'
+    ));
+}
 
     // Menampilkan form edit produk
     public function edit(Product $product)
