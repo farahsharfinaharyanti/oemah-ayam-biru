@@ -1,0 +1,284 @@
+/* =====================================================
+   pelanggan.css  —  Keranjang Belanja, Lacak Pengiriman,
+   Beri Ulasan (sesuai screenshot Figma)
+   Kartu "Pesanan Saya" ada di pesanan.css
+   Taruh di: resources/css/pelanggan.css
+   ===================================================== */
+
+/* ---------- KERANJANG ---------- */
+.cart-page{padding:56px 0 80px}
+.cart-table{margin-top:24px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff}
+.cart-row{display:grid;grid-template-columns:2.4fr 1.2fr 1.2fr 1.2fr 56px;align-items:center;padding:10px 16px}
+.cart-row + .cart-row{border-top:1px solid var(--border)}
+.cart-row--head{background:#F5F7FB;padding:10px 16px;font-size:9px;font-weight:600;color:#6B7A90}
+.cart-row--head span:not(:first-child){text-align:center}
+.cart-product{display:flex;align-items:center;gap:14px}
+.cart-product__img{flex:none;width:76px;height:76px;border-radius:8px;background:var(--surface);display:grid;place-items:center}
+.cart-product__img img{max-height:50%}
+.cart-product__name{font-size:11px;font-weight:700}
+.cart-product__sub{font-size:9px;color:var(--muted);margin-top:3px}
+.cart-price,.cart-sub{text-align:center;font-size:13px}
+.cart-sub{font-weight:700}
+.cart-trash{display:grid;place-items:center;border:0;background:none;color:#94A3B8;cursor:pointer;margin:auto;width:28px;height:28px;border-radius:6px}
+.cart-trash:hover{color:var(--danger);background:var(--danger-bg)}
+.cart-trash svg{width:15px;height:15px}
+.stepper{display:inline-flex;align-items:center;justify-content:center;margin:auto;border:1px solid var(--border);border-radius:6px;height:28px;background:#fff}
+.stepper button{width:24px;height:100%;border:0;background:none;font-size:13px;color:var(--muted);cursor:pointer}
+.stepper button:hover{color:var(--navy)}
+.stepper span,.stepper input{min-width:28px;width:34px;text-align:center;border:0;font-size:11px;font-weight:700;background:none}
+.cart-back{display:inline-flex;align-items:center;gap:6px;margin:14px 0;font-size:10px;font-weight:700;color:var(--navy)}
+.cart-note{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;background:#EBF4EC;border-radius:8px}
+.cart-note svg{flex:none;width:14px;height:14px;color:#3F7A4F;margin-top:2px}
+.cart-note__title{font-size:10px;font-weight:700;color:#3F7A4F}
+.cart-note__text{font-size:9px;color:#6B7A90;margin-top:2px}
+.summary{margin-top:36px;border:1px solid var(--border);border-radius:10px;padding:24px;background:#fff}
+.summary__title{font-size:15px;font-weight:700;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.summary__row{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);padding-top:14px}
+.summary__row b{color:var(--text);font-weight:700}
+.summary__hint{font-size:9px;color:#8A97AB;margin-top:10px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.summary__total{display:flex;justify-content:space-between;align-items:center;margin:14px 0 14px;font-size:11px;font-weight:700}
+.summary__total b{font-size:22px;font-weight:800;color:var(--navy)}
+.summary .btn{height:42px;border-radius:999px;width:100%}
+
+/* ---------- MODAL LEBAR (Lacak Pengiriman & Beri Ulasan) ---------- */
+.modal--lg{max-width:880px;padding:0;text-align:left;overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--border)}
+.modal-head__title{font-size:15px;font-weight:700}
+.modal-head .modal__close{position:static}
+.modal-body{padding:20px 24px}
+.modal-foot{padding:12px 24px;border-top:1px solid var(--border);font-size:9px;color:var(--muted)}
+
+/* ---------- LACAK PENGIRIMAN ---------- */
+.track-top{display:flex;align-items:center;justify-content:space-between}
+.track-top__label{font-size:9px;color:var(--muted)}
+.track-top__id{font-size:12px;font-weight:700}
+.track-eta{display:flex;align-items:center;justify-content:space-between;margin:14px 0 20px;padding:12px 16px;background:#EAF2FE;border-radius:8px}
+.track-eta__label{font-size:9px;color:var(--muted)}
+.track-eta__date{font-size:12px;font-weight:700}
+.track-eta__time{font-size:10px;font-weight:700;color:var(--navy)}
+.track-grid{display:grid;grid-template-columns:1fr 280px;gap:0}
+.track-col{padding-right:24px}
+.track-col + .track-col{padding:0 0 0 20px;border-left:1px solid var(--border)}
+.track-h{display:flex;justify-content:space-between;font-size:9px;font-weight:700;color:var(--muted);margin-bottom:14px}
+.courier{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.courier__avatar{width:32px;height:32px;border-radius:50%;background:#E5ECFA;color:var(--navy);font-size:10px;font-weight:700;display:grid;place-items:center}
+.courier__name{font-size:11px;font-weight:700}
+.courier__phone{font-size:9px;color:var(--muted)}
+.resi{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#F5F7FB;border-radius:8px;margin-bottom:12px}
+.resi__label{font-size:8px;color:var(--muted)}
+.resi__no{font-size:10px;font-weight:700}
+.track-address{display:flex;gap:8px;font-size:9px;color:var(--muted);margin-top:12px}
+.track-address b{display:block;color:var(--text);font-size:10px}
+.track-col .map{height:110px;margin:0}
+
+/* ---------- BERI ULASAN ---------- */
+.review-product{display:flex;align-items:center;gap:14px;padding:14px;background:#F4F8F9;border-radius:10px;margin-bottom:12px}
+.review-product__img{width:48px;height:48px;border-radius:8px;background:#E8EEF8;display:grid;place-items:center}
+.review-product__img img{max-height:60%}
+.review-product__name{font-size:11px;font-weight:700}
+.review-product__sub{font-size:9px;color:var(--muted)}
+.review-rate{padding:14px;background:#F4F8F9;border-radius:10px}
+.review-rate__label{font-size:9px;font-weight:700;margin-bottom:6px}
+.stars-input{display:inline-flex;gap:4px;font-size:18px;color:#CBD5E1;cursor:pointer}
+.stars-input .on{color:var(--yellow)}
+.review-rate__value{margin-left:8px;font-size:10px;font-weight:700}
+.review-text{margin-top:10px}
+
+@media (max-width:768px){
+  .cart-row{grid-template-columns:1fr auto;row-gap:8px}
+  .cart-row--head{display:none}
+  .track-grid{grid-template-columns:1fr}
+  .track-col + .track-col{padding:16px 0 0;border-left:0;border-top:1px solid var(--border);margin-top:16px}
+}
+
+/* PERBAIKAN LAYOUT KERANJANG */
+.cart-page {
+    width: 100%;
+    max-width: 1264px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 56px 32px 80px;
+}
+
+.cart-page > h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 24px;
+}
+
+.cart-table {
+    width: 100%;
+}
+
+.summary {
+    width: 100%;
+    max-width: 480px;
+    margin-left: auto;
+}
+
+.empty-cart {
+    width: 100%;
+    padding: 50px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+@media (max-width: 768px) {
+    .cart-page {
+        padding: 32px 20px 60px;
+    }
+
+    .summary {
+        max-width: 100%;
+    }
+}
+
+/* ---------- CHECKOUT ---------- */
+.checkout-page {
+    width: 100%;
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+}
+
+.checkout-page > h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.checkout-page > p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.checkout-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.checkout-card h2 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 22px;
+    color: var(--navy);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group small {
+    display: block;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-item strong {
+    font-size: 13px;
+}
+
+.summary-item small {
+    color: var(--muted);
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 17px;
+    font-weight: 800;
+    margin-top: 22px;
+    color: var(--navy);
+}
+
+.checkout-button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.error-text {
+    color: var(--danger);
+    margin-bottom: 18px;
+}
+
+@media (max-width: 750px) {
+    .checkout-page {
+        padding: 32px 20px 60px;
+    }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* Memposisikan jumlah barang tepat di tengah */
+.stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stepper input {
+    text-align: center;
+    vertical-align: middle;
+    padding: 0;
+    line-height: 1;
+}
+.stepper {
+    width: fit-content;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.stepper input {
+    width: 38px;
+    min-width: 38px;
+    text-align: center;
+    padding: 6px 2px;
+}

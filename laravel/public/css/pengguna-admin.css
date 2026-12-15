@@ -1,0 +1,223 @@
+/* ADMIN PENGGUNA */
+
+.user-table {
+    min-width: 750px;
+}
+
+.user-table th,
+.user-table td {
+    padding: 15px 12px;
+}
+
+.user-name {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.user-role {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--surface);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.user-table .table__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.user-table .table__actions form {
+    margin: 0;
+}
+
+.user-table .action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.user-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.user-alert--success {
+    background: var(--green-bg);
+    color: var(--green);
+}
+
+.user-alert--error {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.user-empty {
+    text-align: center;
+    padding: 30px !important;
+    color: var(--muted);
+}
+
+.user-pagination {
+    padding: 18px 22px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 650px) {
+    .user-table {
+        min-width: 700px;
+    }
+}
+/* FORM PENGGUNA */
+
+.user-form-panel {
+    max-width: 950px;
+}
+
+.user-form {
+    padding: 24px;
+}
+
+.user-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.user-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.user-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.user-field input,
+.user-field select,
+.user-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.user-field input:focus,
+.user-field select:focus,
+.user-field textarea:focus {
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(18, 59, 115, 0.1);
+}
+
+.user-field textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.user-field--full {
+    grid-column: 1 / -1;
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.user-alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 650px) {
+    .user-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-field--full {
+        grid-column: auto;
+    }
+
+    .user-form-actions {
+        flex-direction: column-reverse;
+    }
+}
+/* DETAIL PENGGUNA */
+.user-detail-panel {
+    padding: 28px;
+}
+
+.user-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.user-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.user-detail-item span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.user-detail-item strong {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.user-detail-item--full {
+    grid-column: 1 / -1;
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+@media (max-width: 600px) {
+    .user-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .user-detail-item--full {
+        grid-column: auto;
+    }
+
+    .user-form-actions {
+        flex-direction: column;
+    }
+}

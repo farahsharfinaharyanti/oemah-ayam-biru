@@ -6,98 +6,7 @@
     <title>Keranjang Belanja - Oemah Ayam Biru</title>
 
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-
-    <style>
-        .cart-page {
-            padding: 40px 0;
-        }
-
-        .cart-title {
-            margin-bottom: 25px;
-        }
-
-        .cart-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px;
-            margin-bottom: 15px;
-            background: white;
-            border-radius: 12px;
-            border: 1px solid #ddd;
-        }
-
-        .cart-item img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        .cart-info {
-            flex: 1;
-        }
-
-        .cart-info h3 {
-            margin: 0 0 8px;
-        }
-
-        .quantity-form {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
-        }
-
-        .quantity-form input {
-            width: 65px;
-            padding: 8px;
-        }
-
-        .cart-summary {
-            background: white;
-            padding: 20px;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            margin-top: 25px;
-            text-align: right;
-        }
-
-        .cart-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .btn-delete {
-            border: none;
-            background: #dc3545;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .empty-cart {
-            padding: 50px 20px;
-            text-align: center;
-            background: white;
-            border-radius: 12px;
-        }
-
-        @media (max-width: 600px) {
-            .cart-item {
-                align-items: flex-start;
-                flex-wrap: wrap;
-            }
-
-            .cart-item img {
-                width: 75px;
-                height: 75px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/pelanggan.css') }}">
 </head>
 <body>
 
@@ -125,14 +34,22 @@
 
 <main class="container cart-page">
 
-    <h1 class="cart-title">Keranjang Belanja</h1>
+    <h1>Keranjang Belanja</h1>
 
     @if (session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
+        <div class="alert">{{ session('success') }}</div>
     @endif
 
     @if (session('error'))
-        <p style="color: red;">{{ session('error') }}</p>
+        <div class="alert">{{ session('error') }}</div>
+    @endif
+
+    @if ($errors->any())
+        <div class="alert">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
     @endif
 
     @if ($cart->items->isEmpty())
@@ -152,90 +69,120 @@
             $total = 0;
         @endphp
 
-        @foreach ($cart->items as $item)
+        <div class="cart-table">
 
-            @php
-                $subtotal = $item->quantity * $item->product->price;
-                $total += $subtotal;
-            @endphp
-
-            <div class="cart-item">
-
-                @if ($item->product->image)
-                    <img src="{{ asset('storage/' . $item->product->image) }}"
-                         alt="{{ $item->product->name }}">
-                @else
-                    <div style="font-size: 50px;">🥚</div>
-                @endif
-
-                <div class="cart-info">
-                    <h3>{{ $item->product->name }}</h3>
-
-                    <p>
-                        Rp{{ number_format($item->product->price, 0, ',', '.') }}
-                        / {{ $item->product->unit_description ?? 'unit' }}
-                    </p>
-
-                    <p>
-                        Subtotal:
-                        <strong>
-                            Rp{{ number_format($subtotal, 0, ',', '.') }}
-                        </strong>
-                    </p>
-
-                    <form action="{{ route('cart.update', $item->id) }}"
-                          method="POST"
-                          class="quantity-form">
-
-                        @csrf
-                        @method('PATCH')
-
-                        <label>Jumlah:</label>
-
-                        <input type="number"
-                               name="quantity"
-                               value="{{ $item->quantity }}"
-                               min="1"
-                               max="{{ $item->product->stock?->quantity ?? 0 }}"
-                               required>
-
-                        <button type="submit" class="btn btn--primary">
-                            Update
-                        </button>
-                    </form>
-                </div>
-
-                <form action="{{ route('cart.destroy', $item->id) }}"
-                      method="POST"
-                      onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
-
-                    @csrf
-                    @method('DELETE')
-
-                    <button type="submit" class="btn-delete">
-                        Hapus
-                    </button>
-                </form>
-
+            <div class="cart-row cart-row--head">
+                <span>PRODUK</span>
+                <span>HARGA</span>
+                <span>JUMLAH</span>
+                <span>SUBTOTAL</span>
+                <span></span>
             </div>
 
-        @endforeach
+            @foreach ($cart->items as $item)
 
-        <div class="cart-summary">
-            <h2>
-                Total Belanja:
-                Rp{{ number_format($total, 0, ',', '.') }}
-            </h2>
+                @php
+                    $subtotal = $item->quantity * $item->product->price;
+                    $total += $subtotal;
+                @endphp
 
-            <div class="cart-actions">
-    <a href="{{ route('catalog.index') }}" class="btn btn--secondary">
-        Lanjut Belanja
-    </a>
+                <div class="cart-row">
 
-    <a href="{{ route('checkout.index') }}" class="btn btn--primary">
-        Checkout
-    </a>
-</div>
+                    <div class="cart-product">
+                        <div class="cart-product__img">
+                            @if ($item->product->image)
+                                <img
+                                    src="{{ asset('storage/' . $item->product->image) }}"
+                                    alt="{{ $item->product->name }}"
+                                >
+                            @else
+                                <span>🥚</span>
+                            @endif
+                        </div>
+
+                        <div>
+                            <div class="cart-product__name">
+                                {{ $item->product->name }}
+                            </div>
+
+                            <div class="cart-product__sub">
+                                {{ $item->product->unit_description ?? 'Unit' }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cart-price">
+                        Rp{{ number_format($item->product->price, 0, ',', '.') }}
+                    </div>
+
+                    <div>
+                        <form action="{{ route('cart.update', $item->id) }}"
+                              method="POST"
+                              class="stepper">
+                            @csrf
+                            @method('PATCH')
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                value="{{ $item->quantity }}"
+                                min="1"
+                                max="{{ $item->product->stock?->quantity ?? 0 }}"
+                                aria-label="Jumlah produk"
+                                required
+                            >
+
+                            <button type="submit" aria-label="Update jumlah">
+                                ✓
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="cart-sub">
+                        Rp{{ number_format($subtotal, 0, ',', '.') }}
+                    </div>
+
+                    <form action="{{ route('cart.destroy', $item->id) }}"
+                          method="POST"
+                          onsubmit="return confirm('Yakin ingin menghapus produk ini?')">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit"
+                                class="cart-trash"
+                                aria-label="Hapus produk">
+                            ✕
+                        </button>
+                    </form>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+        <a href="{{ route('catalog.index') }}" class="cart-back">
+            ← Lanjut Belanja
+        </a>
+
+        <div class="summary">
+            <div class="summary__title">
+                Ringkasan Belanja
+            </div>
+
+            <div class="summary__row">
+                <span>Total Produk</span>
+                <b>{{ $cart->items->sum('quantity') }} item</b>
+            </div>
+
+            <div class="summary__total">
+                <span>Total Belanja</span>
+                <b>Rp{{ number_format($total, 0, ',', '.') }}</b>
+            </div>
+
+            <a href="{{ route('checkout.index') }}" class="btn btn--primary">
+                Lanjut ke Checkout
+            </a>
         </div>
 
     @endif

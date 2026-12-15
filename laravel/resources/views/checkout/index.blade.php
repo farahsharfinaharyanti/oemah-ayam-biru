@@ -1,97 +1,15 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Oemah Ayam Biru</title>
 
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-
-    <style>
-        .checkout-page {
-            padding: 40px 0;
-        }
-
-        .checkout-layout {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 25px;
-        }
-
-        .checkout-card {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-
-        .checkout-card h2 {
-            margin-top: 0;
-            margin-bottom: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            font-weight: 600;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            box-sizing: border-box;
-        }
-
-        .form-group textarea {
-            min-height: 100px;
-        }
-
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 12px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .summary-total {
-            display: flex;
-            justify-content: space-between;
-            font-size: 19px;
-            font-weight: bold;
-            margin-top: 20px;
-        }
-
-        .checkout-button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .error-text {
-            color: red;
-            font-size: 13px;
-        }
-
-        @media (max-width: 750px) {
-            .checkout-layout {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/pelanggan.css') }}">
 </head>
+
 <body>
 
 <header class="navbar">

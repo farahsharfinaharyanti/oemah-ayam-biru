@@ -44,13 +44,19 @@
 
         <section class="about">
 
-            <div class="about__visual">
-                <div style="font-size: 100px;">🥚</div>
-                <div class="about__label">OEMAH AYAM BIRU</div>
-                <p class="about__caption">
-                    TELUR AYAM KAMPUNG OMEGA
-                </p>
-            </div>
+           <div class="about__visual">
+    <img
+        src="{{ asset('images/telur-omega.jpg') }}"
+        alt="Telur Ayam Kampung Omega"
+        class="about__image"
+    >
+
+    <div class="about__label">OEMAH AYAM BIRU</div>
+
+    <p class="about__caption">
+        TELUR AYAM KAMPUNG OMEGA
+    </p>
+</div>
 
             <div class="about__body">
                 <h2 class="about__title">

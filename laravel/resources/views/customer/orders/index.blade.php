@@ -6,64 +6,7 @@
     <title>Pesanan Saya - Oemah Ayam Biru</title>
 
     <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-
-    <style>
-        .orders-page {
-            padding: 40px 0;
-            max-width: 1000px;
-        }
-
-        .orders-title {
-            margin-bottom: 25px;
-        }
-
-        .order-card {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 18px;
-        }
-
-        .order-header, .order-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .order-header {
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .order-products {
-            padding: 15px 0;
-        }
-
-        .order-product {
-            display: flex;
-            justify-content: space-between;
-            gap: 15px;
-            padding: 8px 0;
-        }
-
-        .order-status {
-            display: inline-block;
-            padding: 7px 13px;
-            background: #fff3cd;
-            color: #856404;
-            border-radius: 20px;
-        }
-
-        .empty-orders {
-            text-align: center;
-            background: white;
-            padding: 45px 20px;
-            border-radius: 12px;
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/pesanan.css') }}">
 </head>
 <body>
 
@@ -117,7 +60,7 @@
                         </p>
                     </div>
 
-                    <span class="order-status">
+                    <span class="order-status order-status--{{ strtolower($order->status) }}">
                         {{ ucfirst($order->status) }}
                     </span>
                 </div>

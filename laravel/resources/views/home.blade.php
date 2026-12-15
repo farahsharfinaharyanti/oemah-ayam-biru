@@ -64,14 +64,18 @@
                 </div>
             </div>
 
-            <div class="hero__visual">
-                <div class="hero__label">🥚</div>
-                <p class="hero__caption">Telur Ayam Kampung Omega</p>
-                <div class="hero__rating">
-                    <span class="star">★</span>
-                    <b>Produk Berkualitas</b>
-                </div>
-            </div>
+           <div class="hero__visual">
+    <img src="{{ asset('images/telur-omega.jpg') }}"
+         alt="Telur Ayam Kampung Omega"
+         class="hero__image">
+
+    <p class="hero__caption">Telur Ayam Kampung Omega</p>
+
+    <div class="hero__rating">
+        <span class="star">★</span>
+        <b>Produk Berkualitas</b>
+    </div>
+</div>
         </section>
 
         <section class="section container">
