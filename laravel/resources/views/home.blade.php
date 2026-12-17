@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oemah Ayam Biru</title>
 
-    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/beranda.css') }}">
+   <link rel="stylesheet" href="{{ secure_asset('css/base.css') }}">
+<link rel="stylesheet" href="{{ secure_asset('css/beranda.css') }}">
 </head>
 <body>
 
