@@ -126,7 +126,7 @@
 
                             <label class="upload">
                                 @if ($product->image)
-                                    <img src="{{ asset('storage/' . $product->image) }}"
+                                    <img src="{{ asset('images/' . $product->image) }}"
                                          alt="Foto {{ $product->name }}">
                                     <strong>Foto Saat Ini</strong>
                                 @else

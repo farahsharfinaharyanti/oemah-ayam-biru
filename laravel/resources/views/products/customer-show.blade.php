@@ -97,7 +97,7 @@
         <div class="gallery">
             <div class="gallery__main">
                 @if ($product->image)
-                    <img src="{{ asset('storage/' . $product->image) }}"
+                    <img src="{{ asset('images/' . $product->image) }}"
                          alt="{{ $product->name }}">
                 @else
                     <span style="font-size:100px;">🥚</span>

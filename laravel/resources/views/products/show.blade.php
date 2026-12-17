@@ -106,8 +106,8 @@
 
                     <div class="admin-detail__img">
                         @if ($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}"
-                                 alt="{{ $product->name }}">
+                           <img src="{{ asset('images/' . $product->image) }}"
+                            alt="{{ $product->name }}">
                         @else
                             <span style="font-size:100px;">🥚</span>
                         @endif

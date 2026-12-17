@@ -92,7 +92,7 @@
                         <div class="cart-product__img">
                             @if ($item->product->image)
                                 <img
-                                    src="{{ asset('storage/' . $item->product->image) }}"
+                                    src="{{ asset('images/' . $item->product->image) }}"
                                     alt="{{ $item->product->name }}"
                                 >
                             @else
